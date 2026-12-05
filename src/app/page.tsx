@@ -49,7 +49,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-sand">
         <div className="absolute inset-0">
           <img
-            src="/images/hero_taller_ayacucho.jpg"
+            src="https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/hero_taller_ayacucho.jpg"
             alt="Taller artesanal tradicional en Ayacucho"
             className="h-full w-full object-cover object-center"
           />

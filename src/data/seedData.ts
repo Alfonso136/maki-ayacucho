@@ -121,7 +121,7 @@ export const SEED_PIECES: CraftPiece[] = [
     elaborationDays: 9,
     story:
       "Esta caja de dos niveles representa la cosecha comunitaria en las alturas de Huamanga. En el nivel superior aparecen los músicos de arpa y violín, y abajo las familias recogiendo maíz. Las puertas están decoradas con flores de cantuta pintadas a mano.",
-    imageUrl: "/images/retablo_ayacuchano.jpg",
+    imageUrl: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/retablo_ayacuchano.jpg",
     createdAt: "2026-11-18",
     shippingNote: "Caja reforzada con espuma. Envío a Lima y provincias en 2 a 4 días vía Olva o Shalom.",
     isDemo: true,
@@ -139,7 +139,7 @@ export const SEED_PIECES: CraftPiece[] = [
     elaborationDays: 7,
     story:
       "Tejido íntegramente en telar de pedal en Santa Ana. Los rojos provienen de cochinilla cosechada en tunales locales y los tonos tierra de hojas de nogal. Cada franja escalonada simboliza los cultivos en pendiente de la sierra ayacuchana.",
-    imageUrl: "/images/textil_santa_ana.jpg",
+    imageUrl: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/textil_santa_ana.jpg",
     createdAt: "2026-11-20",
     shippingNote: "Empaque en tela protectora. Envío nacional económico a agencia o domicilio.",
     isDemo: true,
@@ -157,7 +157,7 @@ export const SEED_PIECES: CraftPiece[] = [
     elaborationDays: 6,
     story:
       "En Quinua es tradición colocar una iglesia de barro sobre el techo de las casas nuevas como símbolo de protección familiar. Este conjunto fue modelado a mano, secado a la sombra durante tres días y cocido en horno de leña.",
-    imageUrl: "/images/ceramica_quinua.jpg",
+    imageUrl: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/ceramica_quinua.jpg",
     createdAt: "2026-11-22",
     shippingNote: "Doble caja con viruta y burbuja para protección de cerámica frágil.",
     isDemo: true,
@@ -175,7 +175,7 @@ export const SEED_PIECES: CraftPiece[] = [
     elaborationDays: 5,
     story:
       "Tallada de un solo bloque de alabastro blanco translúcido con veta crema natural. Representa a una madre sosteniendo a su hijo envuelto en lliclla. El pulido final se realiza solo con agua y lija fina para conservar el brillo propio de la piedra.",
-    imageUrl: "/images/piedra_huamanga.jpg",
+    imageUrl: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/piedra_huamanga.jpg",
     createdAt: "2026-11-25",
     shippingNote: "Caja rígida acolchada con protección en base y vértices.",
     isDemo: true,
@@ -193,7 +193,7 @@ export const SEED_PIECES: CraftPiece[] = [
     elaborationDays: 8,
     story:
       "Inspirada en las vigas que las familias de Sarhua regalan al techar una vivienda. Narra en tres viñetas el trabajo colectivo de la siembra del maíz, el acompañamiento musical con pinkullo y el agradecimiento a los apus tutelares.",
-    imageUrl: "/images/tabla_sarhua.jpg",
+    imageUrl: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/tabla_sarhua.jpg",
     createdAt: "2026-11-27",
     shippingNote: "Embalaje plano con cartón corrugado doble y esquineros rígidos.",
     isDemo: true,

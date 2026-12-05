@@ -23,11 +23,11 @@ import { generatePieceCode, slugify } from "@/lib/qrUtils";
 import { QRBadgeCard } from "@/components/QRBadgeCard";
 
 const DEFAULT_CATEGORY_IMAGES: Record<CraftCategory, string> = {
-  Retablos: "/images/retablo_ayacuchano.jpg",
-  Textiles: "/images/textil_santa_ana.jpg",
-  Cerámica: "/images/ceramica_quinua.jpg",
-  "Piedra de Huamanga": "/images/piedra_huamanga.jpg",
-  "Tablas de Sarhua": "/images/tabla_sarhua.jpg",
+  Retablos: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/retablo_ayacuchano.jpg",
+  Textiles: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/textil_santa_ana.jpg",
+  Cerámica: "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/ceramica_quinua.jpg",
+  "Piedra de Huamanga": "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/piedra_huamanga.jpg",
+  "Tablas de Sarhua": "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/tabla_sarhua.jpg",
 };
 
 function compressImage(file: File): Promise<{ blob: Blob; previewUrl: string }> {

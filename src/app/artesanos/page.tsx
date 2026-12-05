@@ -30,7 +30,7 @@ export default function ArtisansDirectoryPage() {
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         {artisans.map((artisan) => {
           const artisanPieces = getPiecesByArtisan(artisan.slug);
-          const cover = artisanPieces[0]?.imageUrl || "/images/hero_taller_ayacucho.jpg";
+          const cover = artisanPieces[0]?.imageUrl || "https://wrcsqslxegfcfjrioshg.supabase.co/storage/v1/object/public/piece-images/demo/hero_taller_ayacucho.jpg";
 
           return (
             <article
