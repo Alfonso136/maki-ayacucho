@@ -44,8 +44,8 @@ export function Navbar() {
                 href={item.href}
                 className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? "bg-cream text-ink"
-                    : "text-muted hover:text-ink hover:bg-cream/60"
+                    ? "bg-clay text-paper shadow-xs"
+                    : "text-ink/80 hover:text-clay hover:bg-clay/10 active:bg-clay active:text-paper"
                 }`}
               >
                 {item.label}
@@ -83,16 +83,26 @@ export function Navbar() {
 
       {open && (
         <div className="md:hidden border-t border-sand bg-paper px-4 py-3 space-y-1">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-cream"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-clay text-paper"
+                    : "text-ink hover:text-clay hover:bg-clay/10"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/publicar"
             onClick={() => setOpen(false)}
