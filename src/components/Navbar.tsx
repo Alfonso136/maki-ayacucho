@@ -17,13 +17,6 @@ export function Navbar() {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-sand bg-paper/95 backdrop-blur">
-      <div className="bg-ink text-paper text-xs py-1.5 px-4 text-center">
-        MVP Piloto de Validación (IS-386 UNSCH). Los 5 talleres iniciales son muestra demostrativa; puedes publicar piezas reales en{" "}
-        <Link href="/publicar" className="underline underline-offset-2 font-medium text-amber-200">
-          Publicar pieza
-        </Link>
-        .
-      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 group">
           <span className="h-9 w-9 rounded-lg bg-clay text-paper flex items-center justify-center font-serif text-lg font-semibold shadow-xs group-hover:bg-clay-dark transition-colors">
