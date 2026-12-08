@@ -7,10 +7,12 @@ import {
   ArrowLeft,
   Calendar,
   CheckCircle2,
+  HelpCircle,
   MapPin,
   Printer,
   ShieldCheck,
   Store,
+  ThumbsUp,
 } from "lucide-react";
 import { useMarketplace } from "@/context/MarketplaceContext";
 import type { Artisan, CraftCategory, CraftPiece } from "@/data/seedData";
@@ -31,6 +33,7 @@ export default function VerifyCodePage({
   const [fetchedPiece, setFetchedPiece] = useState<CraftPiece | null>(null);
   const [fetchedArtisan, setFetchedArtisan] = useState<Artisan | null>(null);
   const [checkingRemote, setCheckingRemote] = useState<boolean>(false);
+  const [trustVote, setTrustVote] = useState<"yes" | "more" | null>(null);
 
   useEffect(() => {
     if (ctxPiece) return;
@@ -257,6 +260,44 @@ export default function VerifyCodePage({
                 {piece.dimensions} ({piece.elaborationDays} días a mano)
               </p>
             </div>
+          </div>
+
+          <div className="no-print rounded-2xl bg-cream/60 border border-sand p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-ink">
+                ¿Este certificado QR te da confianza para comprar directo al taller?
+              </p>
+              <p className="text-xs text-muted mt-0.5">
+                Tu respuesta nos ayuda a mejorar la trazabilidad artesanal en Maki Ayacucho.
+              </p>
+            </div>
+            {trustVote ? (
+              <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sage-soft text-sage text-xs font-semibold shrink-0">
+                <CheckCircle2 className="w-4 h-4" />
+                {trustVote === "yes"
+                  ? "Gracias por confirmar tu confianza"
+                  : "Gracias, tomaremos en cuenta tu comentario"}
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setTrustVote("yes")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage text-paper text-xs font-semibold hover:opacity-95 transition-opacity"
+                >
+                  <ThumbsUp className="w-3.5 h-3.5" />
+                  Sí, me da confianza
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTrustVote("more")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-sand bg-white text-xs font-semibold text-ink hover:bg-cream transition-colors"
+                >
+                  <HelpCircle className="w-3.5 h-3.5 text-clay" />
+                  Quisiera más detalle
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="no-print pt-3 border-t border-sand flex flex-wrap items-center justify-between gap-3">

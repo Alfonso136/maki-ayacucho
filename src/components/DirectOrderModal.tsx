@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, MessageCircle, ShieldCheck, Smartphone, X } from "lucide-react";
+import { Check, Copy, MessageCircle, ShieldCheck, Smartphone, Truck, X } from "lucide-react";
 import type { Artisan, CraftPiece } from "@/data/seedData";
 import { buildWhatsAppLink } from "@/lib/qrUtils";
 
@@ -20,10 +20,20 @@ export function DirectOrderModal({
 }: DirectOrderModalProps) {
   const [buyerName, setBuyerName] = useState("");
   const [buyerCity, setBuyerCity] = useState("Lima");
+  const [shippingZone, setShippingZone] = useState<"ayacucho" | "lima" | "provincias">("lima");
   const [paymentMethod, setPaymentMethod] = useState<"Yape" | "Plin" | "Transferencia">("Yape");
   const [copied, setCopied] = useState(false);
 
   if (!open) return null;
+
+  const SHIPPING_OPTIONS = {
+    ayacucho: { label: "Ayacucho ciudad", cost: 8, eta: "Entrega mismo día o 24 h" },
+    lima: { label: "Lima Metropolitana", cost: 18, eta: "2 a 3 días (Olva / Shalom)" },
+    provincias: { label: "Otras regiones del Perú", cost: 24, eta: "3 a 4 días (Olva / Shalom)" },
+  } as const;
+
+  const selectedShipping = SHIPPING_OPTIONS[shippingZone];
+  const estimatedTotal = piece.price + selectedShipping.cost;
 
   const yapeNumber = artisan?.yapeNumber || "966 100 101";
   const waUrl = buildWhatsAppLink(
@@ -32,7 +42,7 @@ export function DirectOrderModal({
     piece.code,
     piece.price,
     buyerName.trim(),
-    buyerCity.trim(),
+    `${buyerCity.trim() || selectedShipping.label} (envío ref. S/ ${selectedShipping.cost})`,
     paymentMethod
   );
 
@@ -115,6 +125,57 @@ export function DirectOrderModal({
                 placeholder="Ej. Lima, Cusco, Arequipa"
                 className="w-full px-3 py-2 rounded-lg border border-sand bg-white text-sm text-ink focus:outline-none focus:border-clay"
               />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-ink mb-2">
+              Zona de envío desde Ayacucho (referencial con embalaje protegido)
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {(Object.entries(SHIPPING_OPTIONS) as [
+                "ayacucho" | "lima" | "provincias",
+                (typeof SHIPPING_OPTIONS)[keyof typeof SHIPPING_OPTIONS],
+              ][]).map(([key, opt]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setShippingZone(key);
+                    if (key === "ayacucho") setBuyerCity("Ayacucho");
+                    else if (key === "lima") setBuyerCity("Lima");
+                  }}
+                  className={`p-2.5 rounded-xl border text-left transition-colors ${
+                    shippingZone === key
+                      ? "border-clay bg-clay/10 text-ink"
+                      : "border-sand bg-white text-muted hover:text-ink"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-semibold text-ink">{opt.label}</span>
+                    <span className="text-xs font-bold text-clay">S/ {opt.cost}</span>
+                  </div>
+                  <p className="text-[11px] text-muted mt-0.5 leading-snug">{opt.eta}</p>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-2.5 rounded-xl bg-cream/70 border border-sand px-3.5 py-2.5 text-xs space-y-1">
+              <div className="flex items-center justify-between text-muted">
+                <span>Precio directo de la pieza</span>
+                <span>S/ {piece.price.toFixed(2)}</span>
+              </div>
+              <div className="flex items-center justify-between text-muted">
+                <span className="inline-flex items-center gap-1">
+                  <Truck className="w-3.5 h-3.5 text-clay" />
+                  Envío estimado ({selectedShipping.label})
+                </span>
+                <span>S/ {selectedShipping.cost.toFixed(2)}</span>
+              </div>
+              <div className="pt-1 border-t border-sand flex items-center justify-between font-semibold text-ink">
+                <span>Total estimado</span>
+                <span>S/ {estimatedTotal.toFixed(2)}</span>
+              </div>
             </div>
           </div>
 

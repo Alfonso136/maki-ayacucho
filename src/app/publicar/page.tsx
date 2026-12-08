@@ -493,9 +493,39 @@ export default function PublishPiecePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-ink mb-1">
-                Historia de esta pieza (aparecerá al escanear el QR) *
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label className="block text-xs font-semibold text-ink">
+                  Historia de esta pieza (aparecerá al escanear el QR) *
+                </label>
+                <span className="text-[11px] text-muted">
+                  Plantillas rápidas (1 clic):
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {[
+                  {
+                    label: "Herencia familiar",
+                    text: `Pieza elaborada a mano en ${community || "Ayacucho"} siguiendo la técnica tradicional aprendida en familia. Cada detalle refleja el trabajo paciente del taller.`,
+                  },
+                  {
+                    label: "Significado cultural",
+                    text: `Esta obra representa las costumbres y fiestas tradicionales de Ayacucho, moldeada y pintada artesanalmente con pigmentos y materiales de la región.`,
+                  },
+                  {
+                    label: "Proceso manual",
+                    text: `Trabajada íntegramente a mano durante ${elaborationDays || "5"} días en nuestro taller local, sin moldes industriales ni producción en serie.`,
+                  },
+                ].map((tpl) => (
+                  <button
+                    key={tpl.label}
+                    type="button"
+                    onClick={() => setStory(tpl.text)}
+                    className="px-2.5 py-1 rounded-full border border-sand bg-cream/60 text-[11px] font-medium text-ink hover:border-clay hover:text-clay transition-colors"
+                  >
+                    + {tpl.label}
+                  </button>
+                ))}
+              </div>
               <textarea
                 rows={3}
                 required

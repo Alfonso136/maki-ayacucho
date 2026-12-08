@@ -36,14 +36,14 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-semibold text-ink">Proyecto académico</p>
+          <p className="font-semibold text-ink">Propiedad intelectual y autoría</p>
           <p className="mt-2 text-muted leading-relaxed">
-            Prototipo MVP desarrollado para el curso Innovación Tecnológica, Creatividad y Emprendimiento (IS-386), Escuela Profesional de Ingeniería de Sistemas, UNSCH.
+            Cada artesano conserva la autoría y titularidad de sus obras e historias. Código fuente y diseño protegidos por derecho de autor; marca Maki Ayacucho en proceso de evaluación ante Indecopi.
           </p>
         </div>
       </div>
       <div className="border-t border-sand py-4 px-4 text-center text-xs text-muted">
-        Maki Ayacucho · Ayacucho, Perú · 2026
+        © 2026 Maki Ayacucho · Artesanía ayacuchana directo del taller · Ayacucho, Perú
       </div>
     </footer>
   );

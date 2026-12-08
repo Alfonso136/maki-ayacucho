@@ -7,9 +7,12 @@ import {
   Handshake,
   PlusCircle,
   QrCode,
+  Scale,
   Search,
   ShieldCheck,
+  Sprout,
   Truck,
+  Users,
 } from "lucide-react";
 import { CRAFT_CATEGORIES, type CraftCategory } from "@/data/seedData";
 import { useMarketplace } from "@/context/MarketplaceContext";
@@ -215,6 +218,114 @@ export default function HomePage() {
             </button>
           </div>
         )}
+      </section>
+
+      {/* Transparency & Sustainability */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16">
+        <div className="rounded-3xl border border-sand bg-cream/45 p-6 sm:p-10">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-clay">
+              <Scale className="w-4 h-4" />
+              Transparencia y sostenibilidad
+            </span>
+            <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-ink">
+              ¿A dónde va tu pago cuando compras directo al taller?
+            </h2>
+            <p className="mt-2 text-sm text-muted leading-relaxed">
+              En la venta con intermediarios, una parte importante del precio final se queda en la cadena de reventa. En Maki Ayacucho el artesano define su tarifa y recibe el valor real de su trabajo.
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Visual comparison */}
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-sand p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Ejemplo referencial por cada S/ 100 pagados
+                </p>
+
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-semibold text-ink mb-1.5">
+                      <span>Venta tradicional con intermediario</span>
+                      <span className="text-muted">~S/ 45 al taller</span>
+                    </div>
+                    <div className="h-3 w-full rounded-full bg-sand/70 overflow-hidden flex">
+                      <div className="h-full bg-muted/65 w-[45%]" />
+                      <div className="h-full bg-sand w-[55%]" />
+                    </div>
+                    <p className="text-[11px] text-muted mt-1">
+                      Hasta 55 % se diluye entre acopiadores, reventa y tiendas externas.
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-semibold text-ink mb-1.5">
+                      <span>Venta directa en Maki Ayacucho</span>
+                      <span className="text-sage">~S/ 88 a S/ 90 al taller</span>
+                    </div>
+                    <div className="h-3 w-full rounded-full bg-sage-soft overflow-hidden flex">
+                      <div className="h-full bg-sage w-[89%]" />
+                      <div className="h-full bg-clay/70 w-[11%]" />
+                    </div>
+                    <p className="text-[11px] text-muted mt-1">
+                      Durante el piloto el cobro va directo al taller; a futuro se proyecta una comisión justa de 10 % a 12 % para sostener la plataforma.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-sand text-xs text-muted">
+                Valores referenciales basados en el diagnóstico de talleres en Quinua, Santa Ana y Huamanga.
+              </div>
+            </div>
+
+            {/* 3 sustainability axes */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-2xl bg-white border border-sand p-5 flex flex-col justify-between">
+                <div>
+                  <div className="w-9 h-9 rounded-xl bg-clay/10 text-clay flex items-center justify-center">
+                    <Scale className="w-4.5 h-4.5" />
+                  </div>
+                  <h3 className="mt-3 font-serif text-lg font-semibold text-ink">
+                    Sostenibilidad económica
+                  </h3>
+                  <p className="mt-1.5 text-xs text-muted leading-relaxed">
+                    Comisión justa sobre venta concretada sin costos fijos de suscripción para el artesano, manteniendo infraestructura ligera y accesible.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-sand p-5 flex flex-col justify-between">
+                <div>
+                  <div className="w-9 h-9 rounded-xl bg-sage-soft text-sage flex items-center justify-center">
+                    <Users className="w-4.5 h-4.5" />
+                  </div>
+                  <h3 className="mt-3 font-serif text-lg font-semibold text-ink">
+                    Sostenibilidad social
+                  </h3>
+                  <p className="mt-1.5 text-xs text-muted leading-relaxed">
+                    Mejor margen directo para familias artesanas y respaldo frente a imitaciones industriales mediante cada código QR de origen.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-sand p-5 flex flex-col justify-between">
+                <div>
+                  <div className="w-9 h-9 rounded-xl bg-amber-100/80 text-ochre flex items-center justify-center">
+                    <Sprout className="w-4.5 h-4.5" />
+                  </div>
+                  <h3 className="mt-3 font-serif text-lg font-semibold text-ink">
+                    Continuidad local
+                  </h3>
+                  <p className="mt-1.5 text-xs text-muted leading-relaxed">
+                    Acompañamiento presencial para talleres con baja experiencia digital y articulación con la Incubadora de Empresas UNSCH y asociaciones locales.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* How QR works & Pilot CTA */}
